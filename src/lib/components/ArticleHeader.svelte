@@ -18,6 +18,7 @@ USAGE EXAMPLE:
     headline,           // Required: The main title of the article
     byline = '',        // Optional: The author's name(s)
     pubDate = '',       // Optional: Publication date in YYYY-MM-DD format
+    pubNote = '',
   } = $props();
 
   // Format date to "JANUARY 15, 2024" style
@@ -62,6 +63,10 @@ USAGE EXAMPLE:
         </span>
       {/if}
     </div>
+  {/if}
+
+  {#if pubNote}
+    <p class="pub-note">{pubNote}</p>
   {/if}
 </header>
 
@@ -110,6 +115,14 @@ USAGE EXAMPLE:
   .byline {
     font-weight: 500;
     color: var(--color-dark);
+  }
+
+  .pub-note {
+    font-style: italic;
+    margin-top: var(--spacing-sm);
+    margin-bottom: 0;
+    color: var(--color-medium-gray);
+    font-size: var(--font-size-sm);
   }
 
   /* Tablet and up: larger headline, inline meta */
